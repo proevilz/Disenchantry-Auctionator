@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: Disenchantry - Auctionator
+## Notes: Check cached auction candidates before starting a fresh disenchant scan.
+## Author: proevilz
+## Version: 1.0.0
+## Dependencies: Disenchantry, Auctionator
+## SavedVariables: DisenchantryAuctionatorDB
+## IconTexture: Interface\AddOns\Disenchantry_Auctionator\media\icon
+## Category: Professions
+
+Cache.lua
