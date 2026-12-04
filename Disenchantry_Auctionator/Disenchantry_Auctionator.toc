@@ -2,10 +2,19 @@
 ## Title: Disenchantry - Auctionator
 ## Notes: Check cached auction candidates before starting a fresh disenchant scan.
 ## Author: proevilz
-## Version: 1.0.0
-## Dependencies: Disenchantry, Auctionator
-## SavedVariables: DisenchantryAuctionatorDB
+## Version: 2.0.0
+## Dependencies: Auctionator
+## OptionalDeps: Disenchantry
+## SavedVariables: DisenchantryAuctionatorDB, DisenchantryAuctionatorSettings
 ## IconTexture: Interface\AddOns\Disenchantry_Auctionator\media\icon
 ## Category: Professions
 
+Runtime.lua
 Cache.lua
+Prices.lua
+ForecastPolicy.lua
+Forecast.lua
+ItemRules.lua
+Core\AuctionScan.lua
+Core\AuctionPurchase.lua
+UI\Auction.lua

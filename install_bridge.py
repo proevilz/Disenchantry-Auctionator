@@ -7,6 +7,9 @@ import stat
 import tempfile
 
 SUPPORTED = {
+    # Disenchantry 1.3.3, stock and resume-patched.
+    "1928a4b091494d7dc1ad9dcbede3c1492d32c43d26ca92e560697a90f7f971ae",
+    "fd5ed9997a6abe0c7635e68a57dbcf3c1d8c9cf938407c807b936f978d2e37d1",
     "5b03e1e5c7ee0160b7bf48e2b5d4bb7edca798dde059148a7256c4bfa81043f5",
     "2e156be3b884c9e817808e039620f63b72afb73f98a7b1fec0663230f854708b",
 }
@@ -90,7 +93,7 @@ def main():
         except ValueError:
             result = ""
         if digest(result) not in SUPPORTED:
-            raise SystemExit("Unsupported scanner. Expected stock or resume-patched Disenchantry 1.3.2.")
+            raise SystemExit("Unsupported scanner. Expected stock or resume-patched Disenchantry 1.3.2 or 1.3.3.")
         if not args.remove:
             print("Bridge already installed.")
             return

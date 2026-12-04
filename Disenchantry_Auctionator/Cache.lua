@@ -1,6 +1,7 @@
+local _, ns = ...
 local Cache = {}
-DisenchantryAuctionator = Cache
-local maxAge = 30 * 60
+ns.Cache = Cache
+local maxAge = 20 * 60
 
 local function market()
     local realm, faction = GetRealmName(), UnitFactionGroup("player")

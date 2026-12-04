@@ -2,33 +2,24 @@
 
 <img src="docs/artwork.png" width="180" alt="A violet enchanting shard floating over auction coins">
 
-A WoW Forever companion by **proevilz**. Click **Scan** in Disenchantry to check promising gear from a recent browse before the full live scan. The cache survives a reload or logout and is scoped to your realm and faction.
+**DE Scan** is a standalone auction-house tab for WoW Forever. It finds gear worth disenchanting using Auctionator material prices and checks the actual lots before purchase.
 
 ## Installation
 
-1. Install Auctionator and Disenchantry. Download and extract this repository. Copy the enclosed `Disenchantry_Auctionator` folder into your Forever client’s `Interface/AddOns` directory.
-2. From the extracted repository, run the bridge installer with Python 3. Pass the path to the **Disenchantry** folder. For a default macOS installation:
+1. Install Auctionator and copy the enclosed `Disenchantry_Auctionator` folder into `_forever_/Interface/AddOns`.
+2. Reload the UI, open the auction house, select **Disenchantry** (or **DE Scan** when running standalone), and click **Scan**. You can use this tab with Disenchantry disabled.
+3. A recent Auctionator incremental browse gives the scanner a head start. An empty or expired cache starts a live browse immediately.
 
-   ```sh
-   python3 install_bridge.py "/Applications/World of Warcraft/_forever_/Interface/AddOns/Disenchantry"
-   ```
+## Upgrading from the scanner bridge
 
-   On Windows use `py -3 install_bridge.py "C:\path\to\_forever_\Interface\AddOns\Disenchantry"` and substitute your game path.
-3. Reload the game UI and complete an Auctionator browse scan or a Disenchantry browse. Your next fresh Disenchantry scan can use that snapshot.
+Install the new version in the same companion folder to keep your auction cache. The companion runs cached searches in Disenchantry’s existing tab when both addons are enabled. If you previously patched Disenchantry, updating it normally will clear the old bridge. For a supported older scanner, `python3 install_bridge.py --remove "/path/to/Disenchantry"` removes only the legacy cache integration. Future installs and updates require only the addon folder.
 
-The installer checks the scanner contents before writing. It supports stock Disenchantry 1.3.2 and the proevilz resume-patched 1.3.2 scanner. Re-run it after reinstalling a supported version. To remove the bridge, repeat the command with `--remove`, then remove the companion folder.
+## Scanning and buying
 
-## How scanning works
+Snapshots are scoped to realm and faction and expire after 20 minutes. The scanner checks all qualifying cached item variants live, then browses the auction house for other deals. An initial Buy click verifies the exact lot, quantity, and buyout. A second click submits the purchase. Switching tabs or closing the auction house pauses an active scan. Reopen the scanner tab and click **Resume** to continue.
 
-Snapshots contain item variants, browse minimum prices, and quantities. The companion captures Auctionator 354’s completed summary browse and Disenchantry’s completed live browse. The latest snapshot for each market expires after 30 minutes.
+The scanner saves its own auction filters. When Disenchantry is loaded, it can also read its blacklist, recorded disenchant samples, Salvager preferences, and Auctionator pricing preference. Standalone installs use Auctionator’s last-seen material prices by default.
 
-Disenchantry applies its current filters and ranks candidates by estimated disenchant value minus the observed browse minimum. It checks up to 20 item variants live, then requests the normal broad browse to catch new auctions. A snapshot cannot establish the seller, buyout, or availability of an individual auction. Only the live search can populate a purchase row.
+## Credits
 
-## Project files
-
-- [Short listing summary](docs/summary.md)
-- [Listing description](docs/description.md)
-- [Project artwork](docs/artwork.png)
-- [Artwork prompt](docs/artwork-prompt.md)
-
-The companion and scanner bridge are by proevilz. Disenchantry is by x_Raven_x and includes work by Rakuga. Its [MIT notice](licenses/Disenchantry.txt) accompanies the scanner integration.
+The scan, purchase, forecast and auction UI code was adapted from Disenchantry 1.3.3 by x_Raven_x and Rakuga under its [MIT license](Disenchantry_Auctionator/LICENSE-Disenchantry.txt). The standalone scanner and Auctionator cache integration are maintained here.

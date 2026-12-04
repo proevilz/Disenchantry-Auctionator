@@ -1,1 +1,1 @@
-Use recent Auctionator scans to find gear worth disenchanting. Disenchantry checks the best cached candidates against live auctions before its full scan.
+Find gear worth disenchanting in a standalone auction-house tab using Auctionator prices and live listings.
